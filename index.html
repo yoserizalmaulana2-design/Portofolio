@@ -1,0 +1,700 @@
+<!doctype html>
+<html class="dark" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>YoseRizal// Portofolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffdad6",
+              "on-secondary-container": "#d99dff",
+              "on-error": "#690005",
+              "on-tertiary-fixed": "#1a1c1c",
+              "surface-container-low": "#1a1b20",
+              "tertiary-container": "#dddddd",
+              tertiary: "#fafaf9",
+              "on-primary-container": "#006c72",
+              error: "#ffb4ab",
+              "tertiary-fixed": "#e3e2e2",
+              "surface-variant": "#343439",
+              "on-secondary-fixed": "#2f004c",
+              "on-background": "#e3e2e8",
+              "tertiary-fixed-dim": "#c6c6c6",
+              "surface-bright": "#38393e",
+              "surface-dim": "#121317",
+              "surface-tint": "#0cdbe7",
+              "on-primary-fixed-variant": "#004f54",
+              "error-container": "#93000a",
+              "surface-container-high": "#292a2e",
+              "secondary-container": "#6a1c9b",
+              "on-secondary-fixed-variant": "#6a1c9b",
+              "outline-variant": "#3b494a",
+              "primary-container": "#45f3ff",
+              "primary-fixed-dim": "#0cdbe7",
+              "surface-container-lowest": "#0d0e12",
+              "on-surface": "#e3e2e8",
+              "inverse-surface": "#e3e2e8",
+              "on-primary": "#00363a",
+              background: "#121317",
+              "on-secondary": "#4e0079",
+              "secondary-fixed": "#f4daff",
+              "on-tertiary-fixed-variant": "#464747",
+              "secondary-fixed-dim": "#e3b5ff",
+              "on-tertiary-container": "#606161",
+              "on-primary-fixed": "#002022",
+              secondary: "#e3b5ff",
+              "surface-container": "#1f1f24",
+              "inverse-primary": "#00696f",
+              surface: "#121317",
+              "on-surface-variant": "#bac9ca",
+              "on-tertiary": "#2f3131",
+              primary: "#ebfeff",
+              "inverse-on-surface": "#2f3035",
+              "primary-fixed": "#75f5ff",
+              outline: "#849395",
+              "surface-container-highest": "#343439",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              xl: "80px",
+              "grid-margin": "clamp(24px, 5vw, 120px)",
+              sm: "12px",
+              md: "24px",
+              base: "8px",
+              "grid-gutter": "24px",
+              xs: "4px",
+              lg: "48px",
+            },
+            fontFamily: {
+              "label-caps": ["JetBrains Mono"],
+              "code-sm": ["JetBrains Mono"],
+              "headline-lg": ["Orbitron"],
+              "headline-lg-mobile": ["Orbitron"],
+              "headline-xl": ["Orbitron"],
+              "body-lg": ["Space Grotesk"],
+              "body-md": ["Space Grotesk"],
+              "headline-md": ["Orbitron"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="matrix-bg font-body-md">
+    <!-- Fixed background layer -->
+    <div class="fixed inset-0 -z-10 opacity-40"></div>
+
+    <!-- TopAppBar with Navbar -->
+    <header
+      class="fixed top-4 left-4 right-4 z-50 glass-panel rounded-xl border border-primary/10 shadow-[0_0_15px_rgba(69,243,255,0.1)] px-md py-sm flex justify-between items-center max-w-7xl mx-auto flicker-in-load"
+      style="animation-delay: 0s"
+    >
+      <div
+        class="font-headline-md text-headline-md-mobile font-bold tracking-tighter text-primary animate-pulse"
+      >
+        Yose
+      </div>
+      <nav class="hidden md:flex gap-lg items-center">
+        <a
+          href="#home"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >BERANDA</a
+        >
+        <a
+          href="#about"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >TENTANG</a
+        >
+        <a
+          href="#infrastructure"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >TEKNOLOGI</a
+        >
+        <a
+          href="#academic"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >AKADEMIK</a
+        >
+        <a
+          href="#projects"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >PROYEK</a
+        >
+        <a
+          href="#contact"
+          class="font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300"
+          >KONTAK</a
+        >
+      </nav>
+      <div class="flex gap-md items-center">
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-300"
+        >
+          <span class="material-symbols-outlined" data-icon="menu">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed top-20 left-4 right-4 z-40 glass-panel rounded-xl border border-primary/10 hidden md:hidden p-md space-y-sm"
+    >
+      <a
+        href="#home"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >BERANDA</a
+      >
+      <a
+        href="#about"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >TENTANG</a
+      >
+      <a
+        href="#infrastructure"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >TEKNOLOGI</a
+      >
+      <a
+        href="#academic"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >AKADEMIK</a
+      >
+      <a
+        href="#projects"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >PROYEK</a
+      >
+      <a
+        href="#contact"
+        class="block font-label-caps text-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors duration-300 py-sm"
+        >KONTAK</a
+      >
+    </div>
+
+    <main class="relative pt-15 px-grid-margin">
+      <!-- Hero Section -->
+      <section
+        class="min-h-[707px] flex flex-col items-center justify-center text-center gap-lg"
+        id="home"
+      >
+        <div class="relative w-40 h-40">
+          <div
+            class="absolute inset-0 rounded-full border-2 border-primary/20 rotate-border"
+          ></div>
+          <div
+            class="absolute inset-2 rounded-full border-2 border-primary shadow-[0_0_20px_rgba(12,219,231,0.5)] overflow-hidden"
+          >
+            <img
+              class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              alt="Potret sinematik seorang pengembang perangkat lunak profesional di lingkungan teknologi yang remang."
+              src="assets/Profil.jpeg"
+            />
+          </div>
+        </div>
+        <div class="space-y-sm">
+          <div class="flex flex-col items-center gap-xs">
+            <p
+              class="font-label-caps text-label-caps text-primary tracking-widest uppercase"
+            >
+              Yose Rizal Maulana
+            </p>
+            <div
+              class="bg-primary/10 border border-primary/30 px-md py-1 rounded-full flex items-center gap-sm"
+            >
+              <span class="material-symbols-outlined text-[16px] text-primary"
+                >verified</span
+              >
+              <span
+                class="font-code-sm text-xs text-primary font-bold tracking-widest"
+                >IPK: 4.00</span
+              >
+            </div>
+          </div>
+          <h1
+            class="font-headline-xl text-[42px] leading-tight text-white mb-base typing-cursor"
+            id="typing-text"
+          ></h1>
+          <p class="font-body-lg text-on-surface-variant max-w-md mx-auto">
+            Mahasiswa Teknik Informatika di UNIVERSITAS PUTRA INDONESIA "YPTK"
+            Padang. Membangun pengalaman digital melalui kode yang presisi dan
+            desain yang visioner.
+          </p>
+        </div>
+        <div class="flex flex-col sm:max-w-none justify-center">
+          <div
+            class="flex flex-col sm:flex-row gap-md w-full max-w-xs sm:max-w-none justify-center"
+          >
+            <a
+              class="bg-primary-container text-on-primary font-label-caps text-xs py-sm px-md rounded-lg hover:neon-glow-cyan transition-all active:scale-95 flex items-center justify-center"
+              href="#projects"
+            >
+              Lihat Proyek
+            </a>
+            <a
+              class="border border-primary text-primary font-label-caps text-xs py-sm px-md rounded-lg hover:bg-primary/10 transition-all active:scale-95 flex items-center justify-center cursor-pointer"
+              href="https://drive.google.com/file/d/1ENFX4RVGt505adZ2hvOixURa_2_YGqck/view?usp=sharing"
+            >
+              Unduh CV
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section class="py-xl" id="about">
+        <div
+          class="glass-panel rounded-xl p-lg scanline flicker-in-load"
+          style="animation-delay: 0.1s"
+        >
+          <h2
+            class="font-headline-md text-primary mb-md flex items-center gap-sm"
+          >
+            <span class="material-symbols-outlined">terminal</span>
+            TENTANG_SAYA
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="font-body-md text-on-surface-variant leading-relaxed">
+              Sebagai
+              <span class="text-primary font-bold">Mahasiswa IT</span>
+              saya fokus membangun aplikasi web yang skalabel. Filosofi saya
+              berpusat pada keseimbangan antara efisiensi dan estetika. Setiap
+              baris kode harus mendukung pengalaman pengguna yang mulus dan
+              berkinerja tinggi.
+            </div>
+            <div class="flex flex-wrap gap-sm content-start">
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >HTML</span
+              >
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >Python</span
+              >
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >SQL</span
+              >
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >PHP</span
+              >
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >TailwindCSS</span
+              >
+
+              <span
+                class="px-md py-xs border border-secondary text-secondary font-code-sm text-code-sm rounded-full bg-secondary/5 hover:neon-glow-purple transition-all"
+                >FIGMA</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Infrastructure Section -->
+      <section class="py-xl" id="infrastructure">
+        <h2
+          class="font-headline-md text-primary mb-lg flex items-center gap-sm"
+        >
+          <span class="material-symbols-outlined">memory</span>
+          INFRASTRUKTUR_TEKNIS
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <div
+            class="glass-panel rounded-xl p-md border-t-2 border-primary/20 hover:border-primary/50 transition-all group"
+          >
+            <div
+              class="font-label-caps text-xs text-primary mb-md tracking-widest"
+            >
+              BAHASA_PEMROGRAMAN
+            </div>
+            <div class="flex flex-wrap gap-xs">
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >HTML</span
+              >
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >Python</span
+              >
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >SQL</span
+              >
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >PHP</span
+              >
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl p-md border-t-2 border-primary/20 hover:border-primary/50 transition-all group"
+          >
+            <div
+              class="font-label-caps text-xs text-primary mb-md tracking-widest"
+            >
+              ANTARMUKA
+            </div>
+            <div class="flex flex-wrap gap-xs">
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >HTML</span
+              >
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >TailwindCSS</span
+              >
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl p-md border-t-2 border-primary/20 hover:border-primary/50 transition-all group"
+          >
+            <div
+              class="font-label-caps text-xs text-primary mb-md tracking-widest"
+            >
+              SERVER
+            </div>
+            <div class="flex flex-wrap gap-xs">
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >SQL</span
+              >
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >PHP</span
+              >
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl p-md border-t-2 border-primary/20 hover:border-primary/50 transition-all group"
+          >
+            <div
+              class="font-label-caps text-xs text-primary mb-md tracking-widest"
+            >
+              UI/UX
+            </div>
+            <div class="flex flex-wrap gap-xs">
+              <span
+                class="px-sm py-1 bg-primary/5 border border-primary/20 rounded font-code-sm text-xs text-on-surface-variant hover:text-primary hover:border-primary transition-colors"
+                >Figma</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credentials Section -->
+      <section class="py-xl">
+        <h2
+          class="font-headline-md text-primary mb-lg flex items-center gap-sm"
+        >
+          <span class="material-symbols-outlined">workspace_premium</span>
+          Achievement
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <div
+            class="glass-panel rounded-xl overflow-hidden group hover:border-primary/50 transition-colors flicker-in-load"
+            style="animation-delay: 0.2s"
+          >
+            <img
+              class="w-full h-48 object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+              alt="Certification badge"
+              src="assets/Screenshot 2026-06-05 010710.png"
+            />
+            <div class="p-sm text-center border-t border-primary/10">
+              <span class="font-label-caps text-xs text-primary"
+                >Dicoding Spec-Driven Development dengan kiro</span
+              >
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl overflow-hidden group hover:border-primary/50 transition-colors flicker-in-load"
+            style="animation-delay: 0.3s"
+          >
+            <img
+              class="w-full h-48 object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+              alt="Certification badge"
+              src="assets/Screenshot 2026-06-05 034110.png"
+            />
+            <div class="p-sm text-center border-t border-primary/10">
+              <span class="font-label-caps text-xs text-primary">Course</span>
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl overflow-hidden group hover:border-primary/50 transition-colors flicker-in-load"
+            style="animation-delay: 0.4s"
+          >
+            <img
+              class="w-full h-48 object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+              alt="Certification badge"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8sTZpV-JxyBlWZyf4Qc6tOuBOWvdaoWgUsGu3XMRJXLhn6MY6ImY6tBXJgt4CRmHTiUtZxgJUddyO2xniY2JvQ4XZFFVRZuGzlo10eREhy6XRIvpVJfDEb0A9u0-mkUAuG7Ko0N4ARdqbV-yK3a7lWe1aWBrTuQ2hsZ1ZhSDRHsbjkna7WGMEltYr0GcRuyZgkoivqRPa8QnnoDXQWrv20ua4PrkwpCJkKN02KOn5MhGAqLEdZ7UZ-6INfhVzHUKV37kW-gWPTFU"
+            />
+            <div class="p-sm text-center border-t border-primary/10">
+              <span class="font-label-caps text-xs text-primary"
+                >KAGGLE ML EXPERT</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic Records Section -->
+      <section class="py-xl" id="academic">
+        <h2
+          class="font-headline-md text-primary mb-lg flex items-center gap-sm"
+        >
+          <span class="material-symbols-outlined">analytics</span>
+          CATATAN_AKADEMIK
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div
+            class="glass-panel rounded-xl p-md border-l-4 border-primary group hover:neon-glow-cyan transition-all flicker-in-load"
+            style="animation-delay: 0.5s"
+          >
+            <div class="flex justify-between items-center mb-sm">
+              <span class="font-label-caps text-xs text-primary-fixed-dim"
+                >SEMESTER_01</span
+              >
+              <span class="font-code-sm text-primary font-bold"
+                >PERINGKAT #1</span
+              >
+            </div>
+            <div class="space-y-xs">
+              <h3 class="font-headline-md text-white">IPK: 4.00</h3>
+              <p class="font-body-md text-on-surface-variant">
+                Prestasi akademik unggul dicapai dalam sistem dasar dan
+                informatika inti.
+              </p>
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl p-md border-l-4 border-secondary group hover:neon-glow-purple transition-all flicker-in-load"
+            style="animation-delay: 0.6s"
+          >
+            <div class="flex justify-between items-center mb-sm">
+              <span class="font-label-caps text-xs text-secondary-fixed-dim"
+                >SEMESTER_02</span
+              >
+              <span class="font-code-sm text-secondary font-bold"
+                >PERINGKAT #2</span
+              >
+            </div>
+            <div class="space-y-xs">
+              <h3 class="font-headline-md text-white">IPK: 4.00</h3>
+              <p class="font-body-md text-on-surface-variant">
+                Mempertahankan indeks nilai sempurna melalui modul algoritma dan
+                struktur data lanjutan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="py-xl" id="projects">
+        <h2
+          class="font-headline-md text-primary mb-lg flex items-center gap-sm"
+        >
+          <span class="material-symbols-outlined">layers</span>
+          Riyawat Projek
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+          <div
+            class="glass-panel rounded-xl overflow-hidden group scanline flicker-in-load"
+            style="animation-delay: 0.7s"
+          >
+            <div class="h-52 overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                alt="Proyek desain UI Figma"
+                src="assets/Figma.jpeg"
+              />
+            </div>
+            <div class="p-md space-y-sm">
+              <h3 class="font-headline-sm text-white">DESAIN_UI_FIGMA</h3>
+              <p class="text-on-surface-variant text-sm">
+                Desain UI/UX Bertemakan Website parfum yang dimana sebuah gambaran kasar atau
+                sketsa dari sebuah antarmuka pengguna yang dirancang untuk sebuah website parfum. 
+              </p>
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl overflow-hidden group scanline flicker-in-load"
+            style="animation-delay: 0.8s"
+          >
+            <div class="h-52 overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                alt="Proyek sistem akademik kampus"
+                src="assets/Akademik kampus.jpeg"
+              />
+            </div>
+            <div class="p-md space-y-sm">
+              <h3 class="font-headline-sm text-white">SISTEM_AKADEMIK</h3>
+              <p class="text-on-surface-variant text-sm">
+                Sistem akademik kampus Yang di lengkapi dengan fitur-fitur seperti pendaftaran mata kuliah,
+                 manajemen nilai, dan jadwal kuliah untuk memudahkan administrasi akademik.
+              </p>
+            </div>
+          </div>
+          <div
+            class="glass-panel rounded-xl overflow-hidden group scanline flicker-in-load"
+            style="animation-delay: 0.9s"
+          >
+            <div class="h-52 overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                alt="Proyek toko komputer"
+                src="assets/Komputer.png"
+              />
+            </div>
+            <div class="p-md space-y-sm">
+              <h3 class="font-headline-sm text-white">TOKO_KOMPUTER</h3>
+              <p class="text-on-surface-variant text-sm">
+                Sebuah Website toko komputer yang menyediakan berbagai produk komputer, laptop, dan aksesoris dengan fitur pencarian produk, keranjang belanja, dan sistem pembayaran online untuk pengalaman berbelanja yang mudah dan aman.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="py-xl mb-xl" id="contact">
+        <h2
+          class="font-headline-md text-primary mb-lg flex items-center gap-sm"
+        >
+          <span class="material-symbols-outlined">alternate_email</span>
+          SALURAN_AMAN
+        </h2>
+        <div
+          class="glass-panel rounded-xl p-lg flicker-in-load"
+          style="animation-delay: 0.9s"
+        >
+          <form class="space-y-lg" id="contact-form">
+            <div>
+              <label
+                class="font-label-caps text-label-caps text-primary mb-xs block"
+                >PENGIRIM</label
+              >
+              <input
+                class="w-full bg-transparent border-b border-primary/20 focus:border-primary outline-none py-sm text-white placeholder:text-on-surface-variant transition-all"
+                placeholder="Masukkan nama..."
+                type="text"
+              />
+            </div>
+            <div>
+              <label
+                class="font-label-caps text-label-caps text-primary mb-xs block"
+                >ALAMAT_EMAIL</label
+              >
+              <input
+                class="w-full bg-transparent border-b border-primary/20 focus:border-primary outline-none py-sm text-white placeholder:text-on-surface-variant transition-all"
+                placeholder="Masukkan email..."
+                type="email"
+              />
+            </div>
+            <div>
+              <label
+                class="font-label-caps text-label-caps text-primary mb-xs block"
+                >ISI_PESAN</label
+              >
+              <textarea
+                class="w-full bg-transparent border-b border-primary/20 focus:border-primary outline-none py-sm text-white placeholder:text-on-surface-variant transition-all resize-none"
+                placeholder="Pesan Anda..."
+                rows="4"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-primary-container text-on-primary font-label-caps text-label-caps py-md rounded-lg hover:neon-glow-cyan transition-all active:scale-95"
+            >
+              ENKRIPSI &amp; KIRIM
+            </button>
+          </form>
+          <div class="mt-xl flex justify-center gap-lg">
+            <a
+              class="w-12 h-12 glass-panel rounded-full flex items-center justify-center hover:border-secondary hover:text-secondary hover:neon-glow-purple transition-all group flicker-in-load"
+              href="#"
+              style="animation-delay: 1s"
+            >
+              <span class="material-symbols-outlined">terminal</span>
+            </a>
+            <a
+              class="w-12 h-12 glass-panel rounded-full flex items-center justify-center hover:border-secondary hover:text-secondary hover:neon-glow-purple transition-all group flicker-in-load"
+              href="#"
+              style="animation-delay: 1.1s"
+            >
+              <span class="material-symbols-outlined">link</span>
+            </a>
+            <a
+              class="w-12 h-12 glass-panel rounded-full flex items-center justify-center hover:border-secondary hover:text-secondary hover:neon-glow-purple transition-all group flicker-in-load"
+              href="#"
+              style="animation-delay: 1.2s"
+            >
+              <span class="material-symbols-outlined">camera</span>
+            </a>
+            <a
+              class="w-12 h-12 glass-panel rounded-full flex items-center justify-center hover:border-secondary hover:text-secondary hover:neon-glow-purple transition-all group flicker-in-load"
+              href="#"
+              style="animation-delay: 1.3s"
+            >
+              <span class="material-symbols-outlined">mail</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="w-full border-t border-primary/10 bg-surface-dim px-grid-margin py-lg flex flex-col items-center gap-md opacity-70 hover:opacity-100 transition-opacity"
+    >
+      <div class="font-label-caps text-label-caps text-primary">
+        © 2024 SYSTEM_ARCHITECT. SEMUA HAK DILINDUNGI.
+      </div>
+      <div class="flex gap-lg">
+        <a
+          class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary transition-colors"
+          href="#"
+          >GITHUB</a
+        >
+        <a
+          class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary transition-colors"
+          href="#"
+          >LINKEDIN</a
+        >
+        <a
+          class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary transition-colors"
+          href="#"
+          >CATATAN</a
+        >
+      </div>
+    </footer>
+
+    <!-- FAB for quick contact (mobile) -->
+    <button
+      class="fixed bottom-6 right-6 w-14 h-14 bg-primary-container text-on-primary rounded-full shadow-2xl flex items-center justify-center neon-glow-cyan active:scale-90 transition-transform z-[100] md:hidden"
+    >
+      <span class="material-symbols-outlined">chat</span>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
